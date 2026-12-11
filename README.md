@@ -10,9 +10,9 @@ This repository contains the modular implementation of the **SmartEdu System** c
 
 | Module / Directory | Component Title | Key OOP & C# Concepts | Status |
 | :--- | :--- | :--- | :---: |
-| [Interfaces](./Interfaces) | Behavioral Contracts | `IReportable`, `IDiscountable`, range validation (`0–100%`) | 🚧 In Progress |
-| [Models (Users)](./Models) | User Domain Hierarchy | `abstract class Person`, `Student`, `Instructor`, `override`, `Dictionary<string, double>` | ⏳ Planned |
-| [Models (Courses)](./Models) | Course Domain Hierarchy | `abstract class Course`, `LiveCourse`, `RecordedCourse`, dynamic pricing | ⏳ Planned |
+| [Interfaces](./Interfaces) | Behavioral Contracts | `IReportable`, `IDiscountable`, range validation (`0–100%`) | ✅ Completed |
+| [Models (Users)](./Models) | User Domain Hierarchy | `abstract class Person`, `Student`, `Instructor`, `override`, `Dictionary<string, double>` | ✅ Completed |
+| [Models (Courses)](./Models) | Course Domain Hierarchy | `abstract class Course`, `LiveCourse`, `RecordedCourse`, dynamic pricing | 🚧 In Progress |
 | [Services](./Services) | Platform Management Engine | `PlatformManager`, `Dictionary<int, Person>`, `Dictionary<string, Course>`, `List<string>` | ⏳ Planned |
 | [UI & Program](./UI) | Interactive Console & Safety | State loop (`while`), `switch`, `try-catch`, `TryGetValue`, Polymorphic Reporting | ⏳ Planned |
 
