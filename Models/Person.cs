@@ -50,7 +50,7 @@ namespace SmartEdu_System.Models
 
         public virtual void DisplayProfile()
         {
-            Console.WriteLine($"ID: {ID}  |  Name: {FullName}  |  Email: {Email}");
+            Console.Write("{0,-8} | {1,-20} | {2,-25}", ID, FullName, Email);
         }
     }
 }
