@@ -6,6 +6,6 @@ namespace SmartEdu_System.Interfaces
 {
     public interface IDiscountable
     {
-        public double ApplyDiscount(double percentage)
+        public double ApplyDiscount(double percentage);
     }
 }
