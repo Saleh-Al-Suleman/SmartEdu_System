@@ -7,7 +7,7 @@ namespace SmartEdu_System.Models
 {
     public class Student : Person, IReportable
     {
-        Dictionary <string,double> CourseGrades {  get;} = new Dictionary <string,double>();
+        public Dictionary <string,double> CourseGrades {  get;} = new Dictionary <string,double>();
 
         public Student(int id, string fullName, string email)
             : base(id, fullName, email)
