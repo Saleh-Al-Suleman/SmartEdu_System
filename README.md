@@ -58,7 +58,7 @@ SmartEdu_System/
 ### Running the Application
 1. Clone the repository:
    ```bash
-   git clone https://github.com
+   git clone [https://github.com](https://github.com/Saleh-Al-Suleman/SmartEdu_System.git)
    cd SmartEdu_System
    ```
 2. Build and run the project using the .NET CLI:
