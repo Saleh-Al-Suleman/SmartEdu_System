@@ -40,9 +40,9 @@ namespace SmartEdu_System.Models
 
         public override string GenerateSummaryReport()
         {
-            return string.Format("{0,-12} | {1,-8} | {2,-22} | Seats: {3,2}/{4,-2} | Date: {5:yyyy-MM-dd} | Price: {6,9:C}",
-                "[Live]", CourseCode, Title, EnrolledStudents.Count, MaxSeats, Schedule, CalculateFinalPrice());
+            return $"{"[LiveCourse]",-12} | {CourseCode,-7} | {Title,-18} | Seats: {EnrolledStudents.Count}/{MaxSeats,-2} | Date: {Schedule:yyyy-MM-dd} | Price: {CalculateFinalPrice(),7:F2}";
         }
+
     }
 }
 

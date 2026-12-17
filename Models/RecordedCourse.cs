@@ -37,7 +37,8 @@ namespace SmartEdu_System.Models
         public override string GenerateSummaryReport()
         {
             string accessText = HasLifetimeAccess ? "Lifetime" : "Limited";
-            return $"{"[RecCourse]",-12} | Code: {CourseCode,-8} | Title: {Title,-20} | Videos: {TotalVideosCount,-3} | Access: {accessText,-8} | Final Price: {CalculateFinalPrice(),8:F2}";
+            return $"{"[RecCourse]",-12} | {CourseCode,-7} | {Title,-18} | Videos: {TotalVideosCount,-3} | Access: {accessText,-8} | Price: {CalculateFinalPrice(),7:F2}";
         }
+
     }
 }

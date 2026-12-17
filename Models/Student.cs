@@ -41,12 +41,15 @@ namespace SmartEdu_System.Models
         public override void DisplayProfile()
         {
             base.DisplayProfile();
-            Console.WriteLine(" | {0,-28} | Courses: {1,-3} | GPA: {2,6:F2}%", GetRoleDescription(), CourseGrades.Count, CalculateGPA());
+            Console.WriteLine(" | {0,-10} | Courses: {1,-2} | GPA: {2,6:F2}%",
+                "Student", CourseGrades.Count, CalculateGPA());
         }
+
         public string GenerateSummaryReport()
         {
             string status = IsHonorRoll() ? "Honor Roll" : "Regular";
-            return string.Format("{0,-12} | {1,-6} | {2,-20} | Courses: {3,-3} | GPA: {4,6:F2}% | {5,-10}", "[Student]", ID, FullName, CourseGrades.Count, CalculateGPA(), status);
+            return $"{"[Student]",-12} | {ID,-5} | {FullName,-16} | Courses: {CourseGrades.Count,-2} | GPA: {CalculateGPA(),6:F2}% | {status}";
         }
+
     }
 }

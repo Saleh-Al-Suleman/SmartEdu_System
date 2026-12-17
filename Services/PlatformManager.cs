@@ -1,5 +1,6 @@
 ﻿using SmartEdu_System.Interfaces;
 using SmartEdu_System.Models;
+using SmartEdu_System.UI;
 using System;
 using System.Collections.Generic;
 
@@ -28,21 +29,28 @@ namespace SmartEdu_System.Services
         /// <param name="user">The user instance to register.</param>
         public void AddUser(Person user)
         {
+            if (user == null || user.ID <= 0 || string.IsNullOrWhiteSpace(user.FullName) || string.IsNullOrWhiteSpace(user.Email))
+            {
+                ConsoleHelper.PrintError("\nOperation aborted: User was not added due to invalid data.\n");
+                return;
+            }
             if (user == null || user.ID <= 0)
             {
-                Console.WriteLine("Invalid user data.");
+                ConsoleHelper.PrintError("\nInvalid user data.\n");
+                ConsoleHelper.PauseConsole();
                 return;
             }
 
             if (Users.ContainsKey(user.ID))
             {
-                Console.WriteLine($"Error: User with ID {user.ID} already exists.");
+                ConsoleHelper.PrintError($"\nError: User with ID {user.ID} already exists.\n");
+                ConsoleHelper.PauseConsole();
                 return;
             }
 
             Users.Add(user.ID, user);
             ActivityLogs.Add($"Added {user.GetRoleDescription()} - ID: {user.ID}, Name: {user.FullName}");
-            Console.WriteLine($"User '{user.FullName}' added successfully.");
+            ConsoleHelper.PrintSuccess($"\nUser '{user.FullName}' added successfully.\n");
         }
 
         /// <summary>
@@ -53,26 +61,29 @@ namespace SmartEdu_System.Services
         {
             if (course == null || string.IsNullOrWhiteSpace(course.CourseCode))
             {
-                Console.WriteLine("Invalid course data.");
+                ConsoleHelper.PrintError("\nInvalid course data.\n");
+                ConsoleHelper.PauseConsole();
                 return;
             }
 
             if (Courses.ContainsKey(course.CourseCode))
             {
-                Console.WriteLine($"Error: Course with code '{course.CourseCode}' already exists.");
+                ConsoleHelper.PrintError($"\nError: Course with code '{course.CourseCode}' already exists.\n");
+                ConsoleHelper.PauseConsole();
                 return;
             }
 
             if (course.AssignedInstructor == null || !Users.ContainsKey(course.AssignedInstructor.ID))
             {
-                Console.WriteLine("Error: Assigned instructor is not registered in the system.");
+                ConsoleHelper.PrintError("\nError: Assigned instructor is not registered in the system.\n");
+                ConsoleHelper.PauseConsole();
                 return;
             }
 
             Courses.Add(course.CourseCode, course);
             course.AssignedInstructor.AssignedCourses.Add(course.CourseCode);
             ActivityLogs.Add($"Created Course '{course.Title}' ({course.CourseCode}) assigned to {course.AssignedInstructor.FullName}");
-            Console.WriteLine($"Course '{course.Title}' created successfully.");
+            ConsoleHelper.PrintSuccess($"\nCourse '{course.Title}' created successfully.\n");
         }
 
         /// <summary>
@@ -84,19 +95,22 @@ namespace SmartEdu_System.Services
         {
             if (!Users.ContainsKey(studentId))
             {
-                Console.WriteLine($"Error: Student with ID {studentId} not found.");
+                ConsoleHelper.PrintError($"\nError: Student with ID {studentId} not found.\n");
+                ConsoleHelper.PauseConsole();
                 return;
             }
 
             if (Users[studentId].GetType() != typeof(Student))
             {
-                Console.WriteLine($"Error: ID {studentId} belongs to an Instructor, not a Student.");
+                ConsoleHelper.PrintError($"\nError: ID {studentId} belongs to an Instructor, not a Student.\n");
+                ConsoleHelper.PauseConsole();
                 return;
             }
 
             if (!Courses.ContainsKey(courseCode))
             {
-                Console.WriteLine($"Error: Course '{courseCode}' not found.");
+                ConsoleHelper.PrintError($"\nError: Course '{courseCode}' not found.\n");
+                ConsoleHelper.PauseConsole();
                 return;
             }
 
@@ -105,7 +119,8 @@ namespace SmartEdu_System.Services
 
             if (student.CourseGrades.ContainsKey(courseCode))
             {
-                Console.WriteLine($"Error: Student '{student.FullName}' is already enrolled in '{course.Title}'.");
+                ConsoleHelper.PrintError($"\nError: Student '{student.FullName}' is already enrolled in '{course.Title}'.\n");
+                ConsoleHelper.PauseConsole();
                 return;
             }
 
@@ -114,7 +129,8 @@ namespace SmartEdu_System.Services
                 LiveCourse liveCourse = (LiveCourse)course;
                 if (!liveCourse.HasAvailableSeats())
                 {
-                    Console.WriteLine($"Error: Live course '{liveCourse.Title}' is full ({liveCourse.MaxSeats} seats).");
+                    ConsoleHelper.PrintError($"\nError: Live course '{liveCourse.Title}' is full ({liveCourse.MaxSeats} seats).\n");
+                    ConsoleHelper.PauseConsole();
                     return;
                 }
             }
@@ -122,7 +138,7 @@ namespace SmartEdu_System.Services
             course.EnrolledStudents.Add(student);
             student.CourseGrades.Add(courseCode, 0.0);
             ActivityLogs.Add($"Enrolled Student {student.FullName} (ID: {studentId}) in Course {courseCode}");
-            Console.WriteLine($"Student '{student.FullName}' enrolled in '{course.Title}' successfully.");
+            ConsoleHelper.PrintSuccess($"\nStudent '{student.FullName}' enrolled in '{course.Title}' successfully.\n");
         }
 
         /// <summary>
@@ -135,19 +151,22 @@ namespace SmartEdu_System.Services
         {
             if (grade < 0 || grade > 100)
             {
-                Console.WriteLine("Error: Grade must be between 0 and 100.");
+                ConsoleHelper.PrintError("\nError: Grade must be between 0 and 100.\n");
+                ConsoleHelper.PauseConsole();
                 return;
             }
 
             if (!Users.ContainsKey(studentId))
             {
-                Console.WriteLine($"Error: Student with ID {studentId} not found.");
+                ConsoleHelper.PrintError($"\nError: Student with ID {studentId} not found.\n");
+                ConsoleHelper.PauseConsole();
                 return;
             }
 
             if (Users[studentId].GetType() != typeof(Student))
             {
-                Console.WriteLine($"Error: ID {studentId} belongs to an Instructor, not a Student.");
+                ConsoleHelper.PrintError($"\nError: ID {studentId} belongs to an Instructor, not a Student.\n");
+                ConsoleHelper.PauseConsole();
                 return;
             }
 
@@ -155,13 +174,14 @@ namespace SmartEdu_System.Services
 
             if (!student.CourseGrades.ContainsKey(courseCode))
             {
-                Console.WriteLine($"Error: Student '{student.FullName}' is not enrolled in course '{courseCode}'.");
+                ConsoleHelper.PrintError($"\nError: Student '{student.FullName}' is not enrolled in course '{courseCode}'.\n");
+                ConsoleHelper.PauseConsole();
                 return;
             }
 
             student.CourseGrades[courseCode] = grade;
             ActivityLogs.Add($"Updated grade for Student {student.FullName} (ID: {studentId}) in {courseCode} to {grade}");
-            Console.WriteLine($"Grade updated to {grade} for '{student.FullName}' in '{courseCode}'.");
+            ConsoleHelper.PrintSuccess($"\nGrade updated to {grade} for '{student.FullName}' in '{courseCode}'.\n");
         }
 
         /// <summary>
@@ -173,7 +193,8 @@ namespace SmartEdu_System.Services
         {
             if (!Courses.ContainsKey(courseCode))
             {
-                Console.WriteLine($"Error: Course '{courseCode}' not found.");
+                ConsoleHelper.PrintError($"Error: Course '{courseCode}' not found.");
+                ConsoleHelper.PauseConsole();
                 return;
             }
 
@@ -184,7 +205,7 @@ namespace SmartEdu_System.Services
             double priceAfter = discountableCourse.ApplyDiscount(percentage);
 
             ActivityLogs.Add($"Applied {percentage}% discount to Course {courseCode} (Price: {priceBefore:F2} -> {priceAfter:F2})");
-            Console.WriteLine($"Discount applied to '{course.Title}': {priceBefore:F2} -> {priceAfter:F2}");
+            ConsoleHelper.PrintHeader($"Discount applied to '{course.Title}': {priceBefore:F2} -> {priceAfter:F2}");
         }
 
         /// <summary>
@@ -192,23 +213,67 @@ namespace SmartEdu_System.Services
         /// </summary>
         public void DisplayComprehensiveReport()
         {
-            Console.WriteLine("\n=== SmartEdu System - Comprehensive Report ===");
+            ConsoleHelper.PrintHeader("\n=========================================================================================================");
+            ConsoleHelper.PrintHeader("{0,65}", "SMARTEDU SYSTEM - COMPREHENSIVE REPORT");
+            ConsoleHelper.PrintHeader("=========================================================================================================");
 
-            Console.WriteLine("\n--- Users Profiles & Summaries ---");
-            foreach (Person person in Users.Values)
+            // 1. Users Profiles
+            ConsoleHelper.PrintHeader("\n[1] USERS PROFILES");
+            ConsoleHelper.PrintInfo("---------------------------------------------------------------------------------------------------------");
+            ConsoleHelper.PrintHeader("{0,-5} | {1,-16} | {2,-20} | {3,-10} | {4,-25}",
+                "ID", "Full Name", "Email", "Role", "Details");
+            ConsoleHelper.PrintInfo("---------------------------------------------------------------------------------------------------------");
+
+            if (Users.Count == 0)
             {
-                person.DisplayProfile();
-                IReportable reportableUser = (IReportable)person;
-                Console.WriteLine(reportableUser.GenerateSummaryReport());
+                ConsoleHelper.PrintWarning("{0,-40}", "No users registered in the system.");
+            }
+            else
+            {
+                foreach (Person person in Users.Values)
+                {
+                    person.DisplayProfile();
+                }
             }
 
-            Console.WriteLine("\n--- Courses Summaries ---");
-            foreach (Course course in Courses.Values)
+            // 2. Users Summaries via IReportable
+            ConsoleHelper.PrintHeader("\n[2] USERS POLYMORPHIC SUMMARIES");
+            ConsoleHelper.PrintInfo("---------------------------------------------------------------------------------------------------------");
+            if (Users.Count == 0)
             {
-                Console.WriteLine(course.GenerateSummaryReport());
+                ConsoleHelper.PrintWarning("{0,-40}", "No user summaries available.");
+            }
+            else
+            {
+                foreach (Person person in Users.Values)
+                {
+                    IReportable reportableUser = (IReportable)person;
+                    ConsoleHelper.PrintBodyMenu("{0,-100}", reportableUser.GenerateSummaryReport());
+                }
             }
 
-            Console.WriteLine("\n--- Honor Roll Students (GPA > 85%) ---");
+            // 3. Courses Summaries
+            ConsoleHelper.PrintHeader("\n[3] COURSES SUMMARIES");
+            ConsoleHelper.PrintInfo("---------------------------------------------------------------------------------------------------------");
+            if (Courses.Count == 0)
+            {
+                ConsoleHelper.PrintWarning("{0,-40}", "No courses created in the system.");
+            }
+            else
+            {
+                foreach (Course course in Courses.Values)
+                {
+                    ConsoleHelper.PrintBodyMenu("{0,-100}", course.GenerateSummaryReport());
+                }
+            }
+
+            // 4. Honor Roll Students
+            ConsoleHelper.PrintHeader("\n[4] HONOR ROLL STUDENTS (GPA > 85%)");
+            ConsoleHelper.PrintInfo("---------------------------------------------------------------------------------------------------------");
+            ConsoleHelper.PrintHeader("{0,-8} | {1,-25} | {2,-25} | {3,-15}",
+                "ID", "Student Name", "Email", "Cumulative GPA");
+            ConsoleHelper.PrintInfo("---------------------------------------------------------------------------------------------------------");
+
             bool hasHonorStudents = false;
             foreach (Person person in Users.Values)
             {
@@ -217,7 +282,8 @@ namespace SmartEdu_System.Services
                     Student student = (Student)person;
                     if (student.IsHonorRoll())
                     {
-                        Console.WriteLine($"* {student.FullName} (ID: {student.ID}) - GPA: {student.CalculateGPA():F2}%");
+                        ConsoleHelper.PrintSuccess("{0,-8} | {1,-25} | {2,-25} | {3,13:F2}%",
+                            student.ID, student.FullName, student.Email, student.CalculateGPA());
                         hasHonorStudents = true;
                     }
                 }
@@ -225,11 +291,14 @@ namespace SmartEdu_System.Services
 
             if (!hasHonorStudents)
             {
-                Console.WriteLine("No students on the Honor Roll yet.");
+                ConsoleHelper.PrintWarning("{0,-40}", "No students on the Honor Roll yet.");
             }
 
-            Console.WriteLine("----------------------------------------------");
-            Console.WriteLine($"Recent Activity Logs: {ActivityLogs.Count} operations recorded.\n");
+            // 5. Activity Logs Summary
+            ConsoleHelper.PrintInfo("\n=========================================================================================================");
+            ConsoleHelper.PrintSuccess("{0,-30} : {1} operations recorded.", "Recent Activity Logs", ActivityLogs.Count);
+            ConsoleHelper.PrintInfo("=========================================================================================================\n");
         }
+
     }
 }

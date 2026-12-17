@@ -56,12 +56,14 @@ namespace SmartEdu_System.Models
         public override void DisplayProfile()
         {
             base.DisplayProfile();
-            Console.WriteLine(" | {0,-28} | Courses: {1,-3} | Salary: {2,10:C}", GetRoleDescription(), AssignedCourses.Count, CalculateTotalSalary());
+            Console.WriteLine(" | {0,-10} | Courses: {1,-2} | Salary: {2,8:F2}",
+                "Instructor", AssignedCourses.Count, CalculateTotalSalary());
         }
 
         public string GenerateSummaryReport()
         {
-            return string.Format("{0,-12} | {1,-6} | {2,-20} | Spec: {3,-12} | Courses: {4,-3} | Salary: {5,10:C}", "[Instructor]", ID, FullName, Specialization, AssignedCourses.Count, CalculateTotalSalary());
+            return $"{"[Instructor]",-12} | {ID,-5} | {FullName,-16} | Spec: {Specialization,-14} | Courses: {AssignedCourses.Count,-2} | Salary: {CalculateTotalSalary(),8:F2}";
         }
+
     }
 }
