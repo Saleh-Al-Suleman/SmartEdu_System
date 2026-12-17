@@ -14,7 +14,8 @@ This repository contains the modular implementation of the **SmartEdu System** c
 | [Models (Users)](./Models) | User Domain Hierarchy | `abstract class Person`, `Student`, `Instructor`, `override`, `Dictionary<string, double>` | ✅ Completed |
 | [Models (Courses)](./Models) | Course Domain Hierarchy | `abstract class Course`, `LiveCourse`, `RecordedCourse`, dynamic pricing | ✅ Completed |
 | [Services](./Services) | Platform Management Engine | `PlatformManager`, `Dictionary<int, Person>`, `Dictionary<string, Course>`, `List<string>` | ✅ Completed |
-| [UI & Program](./UI) | Interactive Console & Safety | State loop (`while`), `switch`, `try-catch`, `TryGetValue`, Polymorphic Reporting | 🚧 In Progress |
+| [UI & Program](./UI) | Interactive Console & Safety | `ConsoleMenu`, `ConsoleHelper`, `enum`, `TryParse`, `try-catch`, Polymorphic Reporting | ✅ Completed |
+
 
 ## Technical Focus
 
@@ -40,6 +41,7 @@ SmartEdu_System/
 ├── Services/
 │   └── PlatformManager.cs
 ├── UI/
+│   ├── ConsoleHelper.cs
 │   └── ConsoleMenu.cs
 ├── Program.cs
 ├── SmartEdu_System.csproj
